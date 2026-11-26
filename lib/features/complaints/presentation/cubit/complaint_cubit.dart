@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 part 'complaint_state.dart';
 
@@ -13,6 +13,7 @@ class ComplaintCubit extends Cubit<ComplaintState> {
           complaintType: null,
           incidentDate: null,
           calledBefore: false,
+          isAgreed: false,
         ),
       );
 
@@ -23,6 +24,13 @@ class ComplaintCubit extends Cubit<ComplaintState> {
 
     if (currentState.classroom == "" || currentState.complaintType == "") {
       emit(ComplaintError('يرجى اختيار الفصل وتصنيف الشكوى.'));
+      emit(currentState.copyWith());
+      return;
+    }
+
+    if (!currentState.isAgreed) {
+      emit(ComplaintAgreementRequired());
+      emit(currentState.copyWith());
       return;
     }
 
@@ -56,6 +64,14 @@ class ComplaintCubit extends Cubit<ComplaintState> {
         calledBefore: calledBefore,
       ),
     );
+  }
+
+  void toggleAgreement(bool value) {
+    if (state is ComplaintLoaded) {
+      final currentState = state as ComplaintLoaded;
+
+      emit(currentState.copyWith(isAgreed: value));
+    }
   }
 
   void resetComplaintAttributes() {

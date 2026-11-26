@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../manager/app_imports.dart';
 
 mixin FormMixin<T extends StatefulWidget> on State<T> {
   final formKey = GlobalKey<FormState>();

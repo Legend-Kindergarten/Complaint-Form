@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import 'app_imports.dart';
 
 class AppStyles {
   AppStyles._();
@@ -18,7 +18,7 @@ class AppStyles {
         ? null
         : Icon(icon, size: 20.rd, color: AppColors.outline),
     filled: true,
-    fillColor: AppColors.surfaceContainerLow,
+    fillColor: AppColors.surfaceContainer,
     contentPadding: EdgeInsets.symmetric(
       horizontal: 14.wd,
       vertical: multiline ? 16.hg : 14.hg,

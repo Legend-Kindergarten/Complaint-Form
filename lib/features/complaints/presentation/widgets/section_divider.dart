@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class SectionDivider extends StatelessWidget {
   const SectionDivider({super.key});

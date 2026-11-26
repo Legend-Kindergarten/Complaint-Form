@@ -1,5 +1,6 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
 import 'package:web/web.dart' hide Text;
+
+import '../../../../core/manager/app_imports.dart';
 
 class TopHeader extends StatelessWidget {
   const TopHeader({super.key, required this.logoUrl});
@@ -10,7 +11,7 @@ class TopHeader extends StatelessWidget {
     return Column(
       children: [
         Container(
-          color: AppColors.surfaceContainerLowest,
+          color: AppColors.surfaceBright,
           padding: EdgeInsets.symmetric(horizontal: 48.wd, vertical: 18.hg),
           child: Row(
             children: [

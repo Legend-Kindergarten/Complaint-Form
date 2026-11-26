@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class PageFooter extends StatelessWidget {
   const PageFooter({super.key});
@@ -30,8 +30,8 @@ class PageFooter extends StatelessWidget {
                           title: 'ساعات العمل والاستفسار',
                           children: const [
                             Text('الأحد - الخميس: 8:00 ص - 4:00 م'),
-                            Text('legend.amrican.kindergarten@gmail.com'),
-                            Text('خط أولياء الأمور: 201112223009+'),
+                            Text(AppConstants.email),
+                            Text('خط أولياء الأمور: ${AppConstants.phone}+'),
                           ],
                         ),
                       ],
@@ -55,8 +55,8 @@ class PageFooter extends StatelessWidget {
                             title: 'ساعات العمل والاستفسار',
                             children: const [
                               Text('الأحد - الخميس: 8:00 ص - 4:00 م'),
-                              Text('legend.amrican.kindergarten@gmail.com'),
-                              Text('خط أولياء الأمور: 201112223009+'),
+                              Text(AppConstants.email),
+                              Text('خط أولياء الأمور: ${AppConstants.phone}+'),
                             ],
                           ),
                         ),

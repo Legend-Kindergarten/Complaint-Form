@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class LogoTitle extends StatelessWidget {
   const LogoTitle({super.key, required this.logoUrl});
@@ -23,7 +23,7 @@ class LogoTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.s.legendAmericanKindergarten,
+            'Legend American Kindergarten',
             style: AppStyles.textStyle(
               fontSize: 17,
               color: AppColors.primaryContainer,
@@ -31,7 +31,7 @@ class LogoTitle extends StatelessWidget {
             ),
           ),
           Text(
-            'Legend American Kindergarten',
+            'حضانة ليجند الأمريكية',
             textDirection: TextDirection.ltr,
             style: AppStyles.textStyle(
               fontSize: 11,

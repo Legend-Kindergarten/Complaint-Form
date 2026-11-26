@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class PrivacyNotice extends StatelessWidget {
   const PrivacyNotice({super.key});
@@ -7,7 +7,7 @@ class PrivacyNotice extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.all(18.wd),
     decoration: BoxDecoration(
-      color: AppColors.surfaceContainerLow,
+      color: AppColors.surfaceContainerHigh,
       borderRadius: BorderRadius.circular(12.rd),
     ),
     child: Row(
@@ -32,7 +32,7 @@ class PrivacyNotice extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'تُستخدم البيانات المقدمة لمتابعة الشكوى والتواصل بشأنها حصرياً من قِبل الأشخاص المخوّلين في إدارة الحضانة، حفاظاً على خصوصية الأطفال وأولياء الأمور.',
+                "حماية الأطفال وسلامتهم النفسية والجسدية ورعايتهم وتعليمهم أساس رسالة Legend American kindergarten نرحب بالشكاوي ونفحصها بإنصاف وسرية دون تأثير على حقوق الطفل، ونؤكد الاحترام المتبادل بين أولياء الأمور وإدارة المؤسسة وجميع العاملين القائمين على حماية الأطفال ورعايتهم وتعليمهم، وتجنب الإساءة والاتهامات غير المسندة، وصون حق الشكوى والإبلاغ.",
                 style: AppStyles.textStyle(
                   fontSize: 13,
                   color: AppColors.onSurface,

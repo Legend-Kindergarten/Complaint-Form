@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 @lazySingleton
 class ComplaintRepo {

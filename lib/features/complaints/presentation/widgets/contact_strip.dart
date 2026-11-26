@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class ContactStrip extends StatelessWidget {
   const ContactStrip({super.key});
@@ -37,7 +37,7 @@ class ContactStrip extends StatelessWidget {
           ),
           Gap(5.wd),
           Text(
-            'خط أولياء الأمور: 201112223009+',
+            'خط أولياء الأمور: ${AppConstants.phone}+',
             style: AppStyles.textStyle(
               fontSize: 12,
               color: AppColors.primaryContainer,
@@ -48,7 +48,7 @@ class ContactStrip extends StatelessWidget {
       ),
       if (!context.isMobile) Gap(22.wd),
       Text(
-        'legend.amrican.kindergarten@gmail.com',
+        AppConstants.email,
         textDirection: TextDirection.ltr,
         style: AppStyles.textStyle(
           fontSize: 12,

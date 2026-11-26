@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'app_imports.dart';
 
-/// Extracted from the supplied Legend Kindergarten HTML design.
 abstract final class AppColors {
   static const Color primary = Color(0xFF001C2B);
   static const Color primaryContainer = Color(0xFF003249);
@@ -11,7 +10,7 @@ abstract final class AppColors {
   static const Color secondaryFixed = Color(0xFFFFE07F);
   static const Color secondaryFixedDim = Color(0xFFEDC200);
 
-  static const Color background = Color(0xFFF7FAFC);
+  static const Color background = Color(0xFFEEF2F6);
   static const Color surface = Color(0xFFF8FAFB);
   static const Color surfaceBright = Color(0xFFF8FAFB);
   static const Color surfaceContainerLowest = Color(0xFFFFFFFF);

@@ -1,4 +1,6 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import 'package:flutter/rendering.dart';
+
+import '../../../../core/manager/app_imports.dart';
 
 class ComplaintScreen extends StatefulWidget {
   const ComplaintScreen({super.key});
@@ -9,6 +11,30 @@ class ComplaintScreen extends StatefulWidget {
 
 class _ComplaintScreenState extends State<ComplaintScreen> {
   final ScrollController _pageController = ScrollController();
+  final GlobalKey _agreementKey = GlobalKey();
+
+  void scrollToAgreement() {
+    final context = _agreementKey.currentContext;
+
+    if (context == null) return;
+
+    final renderObject = context.findRenderObject();
+
+    if (renderObject == null) return;
+
+    final viewport = RenderAbstractViewport.of(renderObject);
+
+    final offset = viewport.getOffsetToReveal(
+      renderObject,
+      0.5, // Center of viewport
+    );
+
+    _pageController.animateTo(
+      offset.offset,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +73,10 @@ class _ComplaintScreenState extends State<ComplaintScreen> {
                             if (state is ComplaintSuccess) {
                               return SuccessPanel();
                             }
-                            return FormCard();
+                            return FormCard(
+                              agreementKey: _agreementKey,
+                              scrollToAgreement: scrollToAgreement,
+                            );
                           },
                         ),
                         Gap(24.hg),

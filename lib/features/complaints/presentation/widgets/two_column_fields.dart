@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class TwoColumnFields extends StatelessWidget {
   const TwoColumnFields({super.key, required this.children});

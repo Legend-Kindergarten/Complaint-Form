@@ -24,13 +24,15 @@ final class ComplaintLoaded extends ComplaintState {
   final String contactPreference;
   final DateTime? incidentDate;
   final bool calledBefore;
+  final bool isAgreed;
 
   ComplaintLoaded({
     required this.classroom,
     required this.complaintType,
-    this.contactPreference = 'call',
+    this.contactPreference = "لا توجد أفضلية (وفق ما تراه الإدارة)",
     required this.incidentDate,
     required this.calledBefore,
+    this.isAgreed = false,
   });
 
   ComplaintLoaded copyWith({
@@ -39,6 +41,7 @@ final class ComplaintLoaded extends ComplaintState {
     String? contactPreference,
     ValueGetter<DateTime?>? incidentDate,
     bool? calledBefore,
+    bool? isAgreed,
   }) {
     return ComplaintLoaded(
       classroom: classroom != null ? classroom() : this.classroom,
@@ -48,6 +51,15 @@ final class ComplaintLoaded extends ComplaintState {
       contactPreference: contactPreference ?? this.contactPreference,
       incidentDate: incidentDate != null ? incidentDate() : this.incidentDate,
       calledBefore: calledBefore ?? this.calledBefore,
+      isAgreed: isAgreed ?? this.isAgreed,
     );
   }
+}
+
+final class ComplaintAgreementRequired extends ComplaintState {
+  final String message;
+
+  ComplaintAgreementRequired({
+    this.message = "يجب الموافقة على الإقرار قبل إرسال الشكوى",
+  });
 }

@@ -1,13 +1,21 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class FormCard extends StatefulWidget {
-  const FormCard({super.key});
+  const FormCard({
+    super.key,
+    required this.agreementKey,
+    required this.scrollToAgreement,
+  });
+  final GlobalKey agreementKey;
+  final Function scrollToAgreement;
 
   @override
   State<FormCard> createState() => _FormCardState();
 }
 
 class _FormCardState extends State<FormCard> with FormMixin {
+  bool agreementRequired = false;
+
   void _submitForm(ComplaintState state) {
     if (!formKey.currentState!.validate() || state is! ComplaintLoaded) return;
 
@@ -25,6 +33,24 @@ class _FormCardState extends State<FormCard> with FormMixin {
         incidentDate: state.incidentDate,
         contactPreference: state.contactPreference,
       ),
+    );
+  }
+
+  void _fakeDate() {
+    setState(() {
+      parentNameController.text = "Abdelwahab Mohamed Abdelwahab";
+      phoneController.text = "01061288457";
+      childNameController.text = "Mohamed Abdelwahab";
+      detailsController.text = "Unknown";
+      desiredActionController.text = "Don't know";
+      additionalNotesController.text = "Thank you";
+    });
+    context.read<ComplaintCubit>().updateComplaintAttributes(
+      classroom: () => AppConstants.educationStages[0],
+      complaintType: () => AppConstants.complaintTypes[0],
+      calledBefore: false,
+      incidentDate: () => DateTime.now(),
+      contactPreference: AppConstants.contactPreference[0],
     );
   }
 
@@ -102,6 +128,12 @@ class _FormCardState extends State<FormCard> with FormMixin {
               ),
             );
           }
+          if (state is ComplaintAgreementRequired) {
+            widget.scrollToAgreement();
+            setState(() {
+              agreementRequired = true;
+            });
+          }
         },
         buildWhen: (previous, current) {
           return current is ComplaintLoaded;
@@ -113,12 +145,16 @@ class _FormCardState extends State<FormCard> with FormMixin {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  FormSectionHeading(
-                    number: '١',
-                    title: 'بيانات ولي الأمر والطفل',
-                    subtitle:
-                        'يرجى تسجيل البيانات الأساسية للمتابعة المباشرة والتحقق الإداري',
-                    icon: Icons.family_restroom_rounded,
+                  //TODO: Remove Fake Data Function
+                  GestureDetector(
+                    onTap: () => _fakeDate(),
+                    child: FormSectionHeading(
+                      number: '١',
+                      title: 'بيانات ولي الأمر والطفل',
+                      subtitle:
+                          'يرجى تسجيل البيانات الأساسية للمتابعة المباشرة والتحقق الإداري',
+                      icon: Icons.family_restroom_rounded,
+                    ),
                   ),
                   Gap(24.hg),
                   TwoColumnFields(
@@ -144,10 +180,11 @@ class _FormCardState extends State<FormCard> with FormMixin {
                         validator: (value) {
                           final phone = value?.trim() ?? '';
                           if (phone.isEmpty) return 'هذا الحقل مطلوب';
-                          final digits = phone.replaceAll(RegExp(r'[\s\-]'), '');
-                          final egyptian = RegExp(
-                            r'^(\+?20|0)?1[0125]\d{8}$',
+                          final digits = phone.replaceAll(
+                            RegExp(r'[\s\-]'),
+                            '',
                           );
+                          final egyptian = RegExp(r'^(\+?20|0)?1[0125]\d{8}$');
                           if (!egyptian.hasMatch(digits)) {
                             return 'يرجى إدخال رقم هاتف مصري صحيح';
                           }
@@ -170,19 +207,13 @@ class _FormCardState extends State<FormCard> with FormMixin {
                         icon: Icons.meeting_room_outlined,
                         value: state.classroom,
                         requiredField: true,
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'baby class',
-                            child: Text('Baby Class'),
+                        items: List.generate(
+                          AppConstants.educationStages.length,
+                          (index) => DropdownMenuItem(
+                            value: AppConstants.educationStages[index],
+                            child: Text(AppConstants.educationStages[index]),
                           ),
-                          DropdownMenuItem(value: 'pre', child: Text('Pre')),
-                          DropdownMenuItem(
-                            value: 'toddler',
-                            child: Text('Toddler'),
-                          ),
-                          DropdownMenuItem(value: 'kg1', child: Text('KG 1')),
-                          DropdownMenuItem(value: 'kg2', child: Text('KG 2')),
-                        ],
+                        ),
                         onChanged: (value) => context
                             .read<ComplaintCubit>()
                             .updateComplaintAttributes(classroom: () => value),
@@ -207,44 +238,13 @@ class _FormCardState extends State<FormCard> with FormMixin {
                         icon: Icons.category_outlined,
                         value: state.complaintType,
                         requiredField: true,
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'care',
-                            child: Text('التعامل مع الطفل أو الرعاية'),
+                        items: List.generate(
+                          AppConstants.complaintTypes.length,
+                          (index) => DropdownMenuItem(
+                            value: AppConstants.complaintTypes[index],
+                            child: Text(AppConstants.complaintTypes[index]),
                           ),
-                          DropdownMenuItem(
-                            value: 'educational',
-                            child: Text('المعلمات والأنشطة التعليمية'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'safety',
-                            child: Text('النظافة والصحة والسلامة'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'administration',
-                            child: Text('التواصل مع الإدارة'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'transportation',
-                            child: Text('المواصلات'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'nutrition',
-                            child: Text('الوجبات والتغذية'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'procedures',
-                            child: Text('المصروفات أو الإجراءات الإدارية'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'activities',
-                            child: Text('الفعاليات والخدمات'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'other',
-                            child: Text('شكوى أخرى'),
-                          ),
-                        ],
+                        ),
                         onChanged: (value) {
                           context
                               .read<ComplaintCubit>()
@@ -274,24 +274,13 @@ class _FormCardState extends State<FormCard> with FormMixin {
                         hint: 'اختر وسيلة التواصل',
                         icon: Icons.contact_support_outlined,
                         value: state.contactPreference,
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'call',
-                            child: Text('اتصال هاتفي مباشر'),
+                        items: List.generate(
+                          AppConstants.contactPreference.length,
+                          (index) => DropdownMenuItem(
+                            value: AppConstants.contactPreference[index],
+                            child: Text(AppConstants.contactPreference[index]),
                           ),
-                          DropdownMenuItem(
-                            value: 'message',
-                            child: Text('رسالة واتساب رسمية'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'meeting',
-                            child: Text('طلب مقابلة شخصية بالإدارة'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'none',
-                            child: Text('لا توجد أفضلية (وفق ما تراه الإدارة)'),
-                          ),
-                        ],
+                        ),
                         onChanged: (value) {
                           if (value == null) return;
 
@@ -338,6 +327,34 @@ class _FormCardState extends State<FormCard> with FormMixin {
                       ),
                     ],
                   ),
+                  Gap(16.hg),
+                  Directionality(
+                    key: widget.agreementKey,
+                    textDirection: .ltr,
+                    child: CheckboxListTile(
+                      value: state.isAgreed,
+                      onChanged: (value) {
+                        context.read<ComplaintCubit>().toggleAgreement(
+                          value ?? false,
+                        );
+                        setState(() {
+                          value ?? false
+                              ? agreementRequired = false
+                              : agreementRequired = true;
+                        });
+                      },
+                      title: Text(
+                        "أقر بأن البيانات تعبر عن الوقائع بحسب علمي، وأوافق على استخدامها في الحدود اللازمة لمراجعة الشكوى والتواصل بشأنها، مع مراعاة السرية وحقوق الأطراف. ولا يحول هذا النموذج دون حقي في التواصل مع الجهات المختصة.",
+                        textDirection: .rtl,
+                        style: AppStyles.textStyle(
+                          weight: .w600,
+                          color: agreementRequired
+                              ? AppColors.error
+                              : AppColors.onSurface,
+                        ),
+                      ),
+                    ),
+                  ),
                   Gap(28.hg),
                   const PrivacyNotice(),
                   Gap(28.hg),
@@ -367,7 +384,7 @@ class _FormCardState extends State<FormCard> with FormMixin {
                                 label: Text(
                                   isSubmitting
                                       ? 'جاري الإرسال...'
-                                      : 'إرسال الشكوى رسمياً',
+                                      : 'إرسال الشكوى',
                                 ),
                                 style: FilledButton.styleFrom(
                                   backgroundColor: AppColors.primaryContainer,

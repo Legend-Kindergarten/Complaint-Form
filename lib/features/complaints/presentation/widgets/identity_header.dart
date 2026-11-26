@@ -1,4 +1,4 @@
-import 'package:legend_complaint_form/core/manager/app_imports.dart';
+import '../../../../core/manager/app_imports.dart';
 
 class IdentityHeader extends StatelessWidget {
   const IdentityHeader({super.key, required this.logoUrl});
@@ -40,16 +40,16 @@ class IdentityHeader extends StatelessWidget {
       ),
       Gap(18.hg),
       Text(
-        'حضانة ليجند الأمريكية',
+        "Legend American Kindergarten",
         style: AppStyles.textStyle(
-          fontSize: 24,
+          fontSize: 30,
           color: AppColors.primaryContainer,
           weight: FontWeight.w700,
         ),
       ),
       Gap(4.hg),
       Text(
-        'Legend American Kindergarten — Cairo',
+        'حضانة ليجند الأمريكية - كفرالشيخ',
         textDirection: TextDirection.ltr,
         style: AppStyles.textStyle(
           fontSize: 13,
@@ -68,7 +68,7 @@ class IdentityHeader extends StatelessWidget {
       ),
       Gap(18.hg),
       Text(
-        'نموذج تقديم شكوى أو ملاحظة',
+        'نموذج تقديم شكوى أو ملاحظة ولي أمر',
         textAlign: TextAlign.center,
         style: AppStyles.textStyle(
           fontSize: 34,
@@ -80,7 +80,7 @@ class IdentityHeader extends StatelessWidget {
       ConstrainedBox(
         constraints: BoxConstraints(maxWidth: 680.wd),
         child: Text(
-          'رأيكم يهمنا، وملاحظاتكم تساعدنا على تقديم تجربة أفضل وتطوير بيئة آمنة وملهمة لأطفالنا.',
+          "نستقبل الشكاوى حرصاً على سلامة الاطفال وحماية حقوق الأسر العاملين",
           textAlign: TextAlign.center,
           style: AppStyles.textStyle(
             fontSize: 17,
@@ -93,7 +93,7 @@ class IdentityHeader extends StatelessWidget {
       Container(
         padding: EdgeInsets.symmetric(horizontal: 18.wd, vertical: 10.hg),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLow,
+          color: AppColors.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(30.rd),
         ),
         child: FittedBox(
