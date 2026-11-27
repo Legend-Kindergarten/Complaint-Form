@@ -36,23 +36,23 @@ class _FormCardState extends State<FormCard> with FormMixin {
     );
   }
 
-  void _fakeDate() {
-    setState(() {
-      parentNameController.text = "Abdelwahab Mohamed Abdelwahab";
-      phoneController.text = "01061288457";
-      childNameController.text = "Mohamed Abdelwahab";
-      detailsController.text = "Unknown";
-      desiredActionController.text = "Don't know";
-      additionalNotesController.text = "Thank you";
-    });
-    context.read<ComplaintCubit>().updateComplaintAttributes(
-      classroom: () => AppConstants.educationStages[0],
-      complaintType: () => AppConstants.complaintTypes[0],
-      calledBefore: false,
-      incidentDate: () => DateTime.now(),
-      contactPreference: AppConstants.contactPreference[0],
-    );
-  }
+  // void _fakeDate() {
+  //   setState(() {
+  //     parentNameController.text = "Abdelwahab Mohamed Abdelwahab";
+  //     phoneController.text = "01061288457";
+  //     childNameController.text = "Mohamed Abdelwahab";
+  //     detailsController.text = "Unknown";
+  //     desiredActionController.text = "Don't know";
+  //     additionalNotesController.text = "Thank you";
+  //   });
+  //   context.read<ComplaintCubit>().updateComplaintAttributes(
+  //     classroom: () => AppConstants.educationStages[0],
+  //     complaintType: () => AppConstants.complaintTypes[0],
+  //     calledBefore: false,
+  //     incidentDate: () => DateTime.now(),
+  //     contactPreference: AppConstants.contactPreference[0],
+  //   );
+  // }
 
   Future<void> _pickDate(DateTime? incidentDate) async {
     final selected = await showDatePicker(
@@ -145,16 +145,12 @@ class _FormCardState extends State<FormCard> with FormMixin {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  //TODO: Remove Fake Data Function
-                  GestureDetector(
-                    onTap: () => _fakeDate(),
-                    child: FormSectionHeading(
-                      number: '١',
-                      title: 'بيانات ولي الأمر والطفل',
-                      subtitle:
-                          'يرجى تسجيل البيانات الأساسية للمتابعة المباشرة والتحقق الإداري',
-                      icon: Icons.family_restroom_rounded,
-                    ),
+                  FormSectionHeading(
+                    number: '١',
+                    title: 'بيانات ولي الأمر والطفل',
+                    subtitle:
+                        'يرجى تسجيل البيانات الأساسية للمتابعة المباشرة والتحقق الإداري',
+                    icon: Icons.family_restroom_rounded,
                   ),
                   Gap(24.hg),
                   TwoColumnFields(

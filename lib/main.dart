@@ -1,5 +1,4 @@
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/manager/app_imports.dart';
 
